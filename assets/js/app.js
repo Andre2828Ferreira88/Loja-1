@@ -10,7 +10,12 @@ import { adminService } from './adminService.js';
 import { BRL, qs, qsa, setupNotice, toast, getParam } from './utils.js';
 import { requireLoginBeforePurchase, showLoginRequiredModal, showOutOfStockModal, isProductOutOfStock, getProductTotalStock, getVariantStock, isVariantOutOfStock, validateCartStock, isUserLoggedIn } from './purchaseGuards.js';
 
-const path = location.pathname.split('/').pop() || 'index.html';
+function getCurrentPage() {
+  const rawPage = location.pathname.split('/').filter(Boolean).pop() || 'index.html';
+  return rawPage.includes('.') ? rawPage : `${rawPage}.html`;
+}
+
+const path = getCurrentPage();
 let appliedCoupon = null;
 let appliedDiscount = 0;
 
@@ -1120,145 +1125,6 @@ function hideVerifyEmailModal() {
   document.body.classList.remove('no-scroll');
 }
 
-
-function isValidEmail(email) {
-  return /^\S+@\S+\.\S+$/.test(String(email || '').trim());
-}
-
-function showForgotPasswordModal() {
-  let modal = qs('#forgotPasswordModal');
-  if (!modal) {
-    modal = document.createElement('div');
-    modal.id = 'forgotPasswordModal';
-    modal.className = 'auth-modal';
-    document.body.appendChild(modal);
-  }
-
-  modal.innerHTML = `<div class="auth-modal__overlay" data-close-forgot-modal></div>
-    <div class="auth-modal__card" role="dialog" aria-modal="true" aria-labelledby="forgotPasswordTitle">
-      <button type="button" class="auth-modal__close" data-close-forgot-modal aria-label="Fechar">×</button>
-      <div class="auth-modal__icon" aria-hidden="true">↺</div>
-      <p class="auth-modal__eyebrow">Recuperação de acesso</p>
-      <h2 id="forgotPasswordTitle">Recuperar senha</h2>
-      <p>Digite o e-mail cadastrado na sua conta. Enviaremos um link seguro para você criar uma nova senha.</p>
-      <form class="auth-modal__form" id="forgot-password-form" novalidate>
-        <label for="forgot-email">E-mail</label>
-        <input type="email" id="forgot-email" name="email" autocomplete="email" placeholder="seuemail@exemplo.com" required>
-        <button type="submit" class="btn btn--primary btn--full">Enviar link de recuperação</button>
-      </form>
-      <p class="auth-modal__message" id="forgot-password-message" role="status" aria-live="polite"></p>
-      <p class="auth-modal__hint">Verifique também a caixa de spam ou promoções.</p>
-    </div>`;
-
-  modal.classList.add('active');
-  document.body.classList.add('no-scroll');
-  qsa('[data-close-forgot-modal]', modal).forEach(el => el.addEventListener('click', hideForgotPasswordModal));
-
-  const form = qs('#forgot-password-form', modal);
-  const message = qs('#forgot-password-message', modal);
-  const emailInput = qs('#forgot-email', modal);
-  setTimeout(() => emailInput?.focus(), 120);
-
-  form?.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    if (!isSupabaseConfigured) return toast('Configure o Supabase antes de recuperar senha.', 'error');
-
-    const email = String(emailInput?.value || '').trim().toLowerCase();
-    const button = qs('button[type="submit"]', form);
-
-    if (!email) {
-      message.textContent = 'Informe o e-mail cadastrado na sua conta.';
-      message.className = 'auth-modal__message is-error';
-      return;
-    }
-
-    if (!isValidEmail(email)) {
-      message.textContent = 'Digite um e-mail válido.';
-      message.className = 'auth-modal__message is-error';
-      return;
-    }
-
-    try {
-      setButtonLoading(button, true, 'Enviando...');
-      await authService.resetPasswordForEmail(email);
-      message.textContent = 'Enviamos um link de recuperação para o seu e-mail. Verifique sua caixa de entrada.';
-      message.className = 'auth-modal__message is-success';
-      form.reset();
-    } catch (error) {
-      console.error('Erro ao enviar recuperação de senha:', error);
-      message.textContent = 'Não foi possível enviar o link de recuperação. Tente novamente.';
-      message.className = 'auth-modal__message is-error';
-    } finally {
-      setButtonLoading(button, false);
-    }
-  });
-}
-
-function hideForgotPasswordModal() {
-  qs('#forgotPasswordModal')?.classList.remove('active');
-  document.body.classList.remove('no-scroll');
-}
-
-async function setupResetPasswordPage() {
-  if (path !== 'nova-senha.html') return;
-  if (!isSupabaseConfigured) return setupNotice('Configure o Supabase antes de alterar a senha.');
-
-  const form = qs('[data-reset-password-form]');
-  if (!form) return;
-  const status = qs('[data-reset-status]');
-  const button = qs('button[type="submit"]', form);
-
-  try {
-    let session = await authService.getSession();
-
-    // Em alguns redirects do Supabase a sessão demora alguns milissegundos
-    // para ser recuperada a partir da URL. Aguarda uma vez antes de invalidar.
-    if (!session?.user) {
-      await new Promise(resolve => setTimeout(resolve, 650));
-      session = await authService.getSession();
-    }
-
-    if (!session?.user) {
-      status.textContent = 'Link inválido ou expirado. Solicite uma nova recuperação de senha.';
-      status.className = 'auth-reset-status is-error';
-      button.disabled = true;
-      return;
-    }
-    status.textContent = 'Link validado. Crie sua nova senha abaixo.';
-    status.className = 'auth-reset-status is-success';
-  } catch (error) {
-    status.textContent = 'Não foi possível validar o link. Solicite uma nova recuperação de senha.';
-    status.className = 'auth-reset-status is-error';
-    button.disabled = true;
-    return;
-  }
-
-  form.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    const fd = new FormData(form);
-    const password = String(fd.get('password') || '');
-    const confirmPassword = String(fd.get('confirm_password') || '');
-
-    if (password.length < 6) return toast('A senha precisa ter pelo menos 6 caracteres.', 'error');
-    if (password !== confirmPassword) return toast('As senhas não conferem.', 'error');
-
-    try {
-      setButtonLoading(button, true, 'Salvando...');
-      await authService.updatePassword(password);
-      status.textContent = 'Sua senha foi atualizada com sucesso. Você já pode entrar na sua conta.';
-      status.className = 'auth-reset-status is-success';
-      toast('Senha atualizada com sucesso.');
-      await authService.signOut().catch(() => null);
-      setTimeout(() => { location.href = 'login.html'; }, 1400);
-    } catch (error) {
-      console.error('Erro ao atualizar senha:', error);
-      toast(normalizeAuthError(error), 'error');
-      setButtonLoading(button, false);
-    }
-  });
-}
-
-
 async function setupAuthForms() {
   if (!['login.html', 'cadastro.html'].includes(path)) return;
 
@@ -1274,11 +1140,6 @@ async function setupAuthForms() {
   registerToggle?.addEventListener('click', () => {
     if (loginForm) loginForm.style.display = 'none';
     if (registerForm) registerForm.style.display = '';
-  });
-
-  qs('#forgot-password-link')?.addEventListener('click', (event) => {
-    event.preventDefault();
-    showForgotPasswordModal();
   });
 
   loginForm?.addEventListener('submit', async (e) => {
@@ -2517,7 +2378,6 @@ async function boot() {
   setupFavoriteActions();
   await loadHeaderState();
   await setupAuthForms();
-  await setupResetPasswordPage();
   await renderHome();
   await renderCatalog();
   await renderWishlist();
