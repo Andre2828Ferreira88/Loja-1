@@ -1,0 +1,21 @@
+{
+  "name": "concreto-ecommerce-supabase",
+  "version": "3.0.0",
+  "description": "CONCRETO. e-commerce streetwear conectado ao Supabase com loja, admin, estoque, pedidos e pagamento preparado.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "start": "vite --host 0.0.0.0",
+    "preview": "vite preview --host 0.0.0.0",
+    "deploy:functions": "supabase functions deploy create-payment && supabase functions deploy mercado-pago-webhook"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.4"
+  },
+  "devDependencies": {
+    "vite": "^5.4.11"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pedidos — Admin CONCRETO.</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="admin.css">
+  <link rel="stylesheet" href="concreto-premium.css">
+</head>
+<body class="admin-body">
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <a href="index.html" class="admin-logo">CONCRETO.</a>
+      <nav>
+        <a href="admin-dashboard.html">Dashboard</a>
+        <a href="admin-produtos.html">Produtos</a>
+        <a href="admin-categorias.html">Categorias</a>
+        <a href="admin-pedidos.html" class="active">Pedidos</a>
+        <a href="admin-clientes.html">Clientes</a>
+        <a href="admin-estoque.html">Estoque</a>
+        <a href="admin-cupons.html">Cupons</a>
+        <a href="admin-banners.html">Banners</a>
+        <a href="admin-relatorios.html">Relatórios</a>
+        <a href="admin-configuracoes.html">Configurações</a>
+      </nav>
+    </aside>
+
+    <main class="admin-main">
+      <header class="admin-topbar">
+        <button data-admin-sidebar-toggle class="admin-menu-btn">☰</button>
+        <div>
+          <span>Painel administrativo</span>
+          <strong>Pedidos</strong>
+        </div>
+        <a href="index.html">Ver loja</a>
+      </header>
+
+      <section class="admin-content">
+        <div class="metrics-grid">
+          <div class="metric-card"><span>Total de pedidos</span><strong data-admin-orders-total>0</strong><small>Pedidos reais</small></div>
+          <div class="metric-card"><span>Em separação</span><strong data-admin-orders-processing>0</strong><small>Aguardando envio</small></div>
+          <div class="metric-card"><span>Enviados</span><strong data-admin-orders-shipped>0</strong><small>Em transporte</small></div>
+          <div class="metric-card"><span>Faturamento</span><strong data-admin-orders-revenue>R$ 0,00</strong><small>Pedidos válidos</small></div>
+        </div>
+
+        <div class="admin-toolbar">
+          <div>
+            <h2 class="admin-page-subtitle">Pedidos reais</h2>
+            <p class="admin-form-hint">Clique em “Ver detalhes” para acessar cliente, entrega, produtos e atualizar status.</p>
+          </div>
+          <select data-admin-order-filter>
+            <option value="">Todos os status</option>
+            <option value="awaiting_payment">Pedido recebido</option>
+            <option value="paid">Pagamento confirmado</option>
+            <option value="processing">Em separação</option>
+            <option value="shipped">Enviado</option>
+            <option value="out_for_delivery">Saiu para entrega</option>
+            <option value="delivered">Entregue</option>
+            <option value="cancelled">Cancelado</option>
+          </select>
+        </div>
+
+        <div class="admin-card admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Pedido</th>
+                <th>Cliente</th>
+                <th>Data</th>
+                <th>Valor</th>
+                <th>Pagamento</th>
+                <th>Status</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody data-admin-orders-table>
+              <tr><td colspan="7">Carregando pedidos...</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="modal-overlay" id="order-details-modal">
+          <div class="modal modal--wide admin-order-details-modal">
+            <button data-modal-close class="modal-close" type="button">×</button>
+            <div data-admin-order-details>
+              <p class="admin-empty-text">Selecione um pedido para ver os detalhes.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+  <script type="module" src="assets/js/app.js"></script>
+  <script src="concreto-animations.js"></script>
+</body>
+</html>

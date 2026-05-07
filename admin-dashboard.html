@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — Admin CONCRETO.</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="admin.css">
+  <link rel="stylesheet" href="concreto-premium.css">
+</head>
+<body class="admin-body">
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <a href="index.html" class="admin-logo">CONCRETO.</a>
+      <nav>
+        <a href="admin-dashboard.html" class="active">Dashboard</a>
+        <a href="admin-produtos.html">Produtos</a>
+        <a href="admin-categorias.html">Categorias</a>
+        <a href="admin-pedidos.html">Pedidos</a>
+        <a href="admin-clientes.html">Clientes</a>
+        <a href="admin-estoque.html">Estoque</a>
+        <a href="admin-cupons.html">Cupons</a>
+        <a href="admin-banners.html">Banners</a>
+        <a href="admin-relatorios.html">Relatórios</a>
+        <a href="admin-configuracoes.html">Configurações</a>
+      </nav>
+    </aside>
+
+    <main class="admin-main">
+      <header class="admin-topbar">
+        <button data-admin-sidebar-toggle class="admin-menu-btn">☰</button>
+        <div>
+          <span>Painel administrativo</span>
+          <strong>Dashboard</strong>
+        </div>
+        <a href="index.html">Ver loja</a>
+      </header>
+
+      <section class="admin-content">
+        <div class="metrics-grid">
+          <div class="metric-card"><span>Faturamento</span><strong data-admin-revenue>R$ 0,00</strong><small>Pedidos válidos</small></div>
+          <div class="metric-card"><span>Pedidos</span><strong data-admin-orders-count>0</strong><small>Total registrado</small></div>
+          <div class="metric-card"><span>Clientes</span><strong data-admin-customers-count>0</strong><small>Perfis cliente</small></div>
+          <div class="metric-card"><span>Produtos ativos</span><strong data-admin-products-count>0</strong><small>Catálogo publicado</small></div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="admin-card">
+            <div class="admin-section-head">
+              <h3>Produtos mais vendidos</h3>
+              <span>Baseado em pedidos reais</span>
+            </div>
+            <div class="admin-ranking-list" data-admin-best-sellers>
+              <p class="admin-empty-text">Carregando vendas...</p>
+            </div>
+          </div>
+
+          <div class="admin-card">
+            <div class="admin-section-head">
+              <h3>Estoque baixo</h3>
+              <span>Variações com alerta</span>
+            </div>
+            <div class="admin-stock-list" data-admin-low-stock>
+              <p class="admin-empty-text">Carregando estoque...</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <div class="admin-section-head">
+            <h3>Pedidos recentes</h3>
+            <span>Cliente, entrega, produtos, valores e status</span>
+          </div>
+          <div class="admin-orders-list" data-admin-dashboard-orders>
+            <p class="admin-empty-text">Carregando pedidos...</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+  <script type="module" src="assets/js/app.js"></script>
+  <script src="concreto-animations.js"></script>
+</body>
+</html>

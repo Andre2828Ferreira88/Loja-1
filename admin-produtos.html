@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Produtos — Admin CONCRETO.</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="admin.css">
+  <link rel="stylesheet" href="concreto-premium.css">
+</head>
+<body class="admin-body">
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <a href="index.html" class="admin-logo">CONCRETO.</a>
+      <nav>
+        <a href="admin-dashboard.html">Dashboard</a>
+        <a href="admin-produtos.html" class="active">Produtos</a>
+        <a href="admin-categorias.html">Categorias</a>
+        <a href="admin-pedidos.html">Pedidos</a>
+        <a href="admin-clientes.html">Clientes</a>
+        <a href="admin-estoque.html">Estoque</a>
+        <a href="admin-cupons.html">Cupons</a>
+        <a href="admin-banners.html">Banners</a>
+        <a href="admin-relatorios.html">Relatórios</a>
+        <a href="admin-configuracoes.html">Configurações</a>
+      </nav>
+    </aside>
+
+    <main class="admin-main">
+      <header class="admin-topbar">
+        <button data-admin-sidebar-toggle class="admin-menu-btn">☰</button>
+        <div>
+          <span>Painel administrativo</span>
+          <strong>Produtos</strong>
+        </div>
+        <a href="index.html">Ver loja</a>
+      </header>
+
+      <section class="admin-content">
+        <div class="admin-toolbar">
+          <input placeholder="Buscar produto" data-admin-product-search>
+          <select data-admin-product-status>
+            <option value="">Todos os status</option>
+            <option value="active">Ativo</option>
+            <option value="inactive">Inativo</option>
+            <option value="draft">Rascunho</option>
+          </select>
+          <button class="btn btn--primary" data-modal-open="#product-modal">Adicionar produto</button>
+        </div>
+
+        <div class="admin-card admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr><th></th><th>Imagem</th><th>Produto</th><th>Categoria</th><th>Preço</th><th>Estoque</th><th>Status</th><th>Ações</th></tr>
+            </thead>
+            <tbody data-admin-products-table>
+              <tr><td colspan="8">Carregando produtos...</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="modal-overlay" id="product-modal">
+          <div class="modal modal--wide">
+            <button data-modal-close class="modal-close" type="button">×</button>
+            <h2>Adicionar produto</h2>
+            <p class="admin-form-hint">Cadastre produtos com tamanhos, cores e estoque padronizados. Nada de campos livres para variações.</p>
+
+            <form data-admin-product-form>
+              <div class="form-grid">
+                <label>Nome do produto<input name="name" required placeholder="Ex: Camisa Oversized Off-White"></label>
+                <label>Categoria<select name="category_id" data-admin-category-select required><option value="">Carregando categorias...</option></select></label>
+                <label>Preço<input name="price" required inputmode="decimal" placeholder="189,90"></label>
+                <label>Preço promocional<input name="sale_price" inputmode="decimal" placeholder="Opcional"></label>
+                <label>SKU<input name="sku" placeholder="CON-CAM-001"></label>
+                <label>Status<select name="status"><option value="active">Ativo</option><option value="inactive">Inativo</option><option value="draft">Rascunho</option></select></label>
+                <label>Destaque<select name="is_featured"><option value="false">Não</option><option value="true">Sim</option></select></label>
+                <label>Lançamento<select name="is_new"><option value="false">Não</option><option value="true">Sim</option></select></label>
+
+                <div class="full admin-option-group">
+                  <span>Tamanhos</span>
+                  <div class="admin-chip-group" data-chip-group="sizes">
+                    <button type="button" data-chip-value="PP">PP</button>
+                    <button type="button" data-chip-value="P">P</button>
+                    <button type="button" data-chip-value="M">M</button>
+                    <button type="button" data-chip-value="G">G</button>
+                    <button type="button" data-chip-value="GG">GG</button>
+                    <button type="button" data-chip-value="XG">XG</button>
+                    <button type="button" data-chip-value="XGG">XGG</button>
+                    <button type="button" data-chip-value="Único">Único</button>
+                  </div>
+                </div>
+
+                <div class="full admin-option-group">
+                  <span>Cores</span>
+                  <div class="admin-chip-group" data-chip-group="colors">
+                    <button type="button" data-chip-value="Preto" data-color-hex="#111111">Preto</button>
+                    <button type="button" data-chip-value="Branco" data-color-hex="#ffffff">Branco</button>
+                    <button type="button" data-chip-value="Off-White" data-color-hex="#f4f0e8">Off-White</button>
+                    <button type="button" data-chip-value="Cinza" data-color-hex="#777777">Cinza</button>
+                    <button type="button" data-chip-value="Azul" data-color-hex="#1e3a8a">Azul</button>
+                    <button type="button" data-chip-value="Marrom" data-color-hex="#5c4033">Marrom</button>
+                    <button type="button" data-chip-value="Verde" data-color-hex="#1f5134">Verde</button>
+                    <button type="button" data-chip-value="Bege" data-color-hex="#c8b58a">Bege</button>
+                    <button type="button" data-chip-value="Vermelho" data-color-hex="#8b1111">Vermelho</button>
+                  </div>
+                </div>
+
+                <div class="full admin-variants-box">
+                  <div class="admin-section-head">
+                    <h3>Estoque por variação</h3>
+                    <span>Selecione tamanhos e cores para gerar a grade</span>
+                  </div>
+                  <div data-admin-variants-grid class="admin-variants-grid">
+                    <p class="admin-empty-text">Selecione pelo menos um tamanho e uma cor.</p>
+                  </div>
+                </div>
+
+                <label class="full">Imagem principal<input name="image" type="file" accept="image/*"></label>
+                <label class="full">Descrição curta<textarea name="short_description" rows="3" placeholder="Resumo que aparece no produto"></textarea></label>
+                <label class="full">Descrição completa<textarea name="description" rows="5" placeholder="Detalhes da peça, tecido, modelagem e cuidados"></textarea></label>
+              </div>
+
+              <div class="admin-form-actions">
+                <button class="btn btn--primary" type="submit" data-product-submit>Salvar produto</button>
+                <button class="btn btn--secondary" type="button" data-modal-close>Cancelar</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+  <script type="module" src="assets/js/app.js"></script>
+  <script src="concreto-animations.js"></script>
+</body>
+</html>

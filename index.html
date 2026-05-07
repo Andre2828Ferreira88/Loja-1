@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CONCRETO. — Streetwear São Paulo</title>
+  <meta name="description" content="Moda urbana direto do concreto de São Paulo. Camisetas, camisas, shorts e conjuntos com identidade de rua.">
+  <link rel="icon" href="assets/img/favicon.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="concreto-premium.css">
+</head>
+<body>
+
+  <!-- ============================================
+       HEADER
+       ============================================ -->
+  <header class="header" id="header">
+    <div class="header__inner">
+
+      <!-- Logo -->
+      <a href="index.html" class="header__logo">CONCRETO.</a>
+
+      <!-- Navigation -->
+      <nav class="header__nav">
+        <a href="index.html" class="active">Home</a>
+        <a href="catalogo.html">Catálogo</a>
+        <a href="catalogo.html?cat=lancamentos">Lançamentos</a>
+        <a href="sobre.html">A Marca</a>
+        <a href="contato.html">Contato</a>
+      </nav>
+
+      <!-- Actions -->
+      <div class="header__actions">
+        <!-- Search -->
+        <button class="header__action-btn" data-search-toggle aria-label="Buscar">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+        </button>
+
+        <!-- Account -->
+        <a href="login.html" class="header__action-btn" aria-label="Minha Conta">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+          </svg>
+        </a>
+
+        <!-- Wishlist -->
+        <a href="wishlist.html" class="header__action-btn" aria-label="Favoritos">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+        </a>
+
+        <!-- Cart -->
+        <a href="carrinho.html" class="header__action-btn" aria-label="Carrinho">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span class="header__badge" data-cart-count style="display:none">0</span>
+        </a>
+
+        <!-- Mobile hamburger -->
+        <div class="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menu -->
+  <nav class="mobile-menu">
+    <a href="index.html">Home</a>
+    <a href="catalogo.html">Catálogo</a>
+    <a href="catalogo.html?cat=lancamentos">Lançamentos</a>
+    <a href="sobre.html">A Marca</a>
+    <a href="contato.html">Contato</a>
+    <a href="login.html">Minha Conta</a>
+    <a href="wishlist.html">Favoritos</a>
+    <a href="carrinho.html">Carrinho</a>
+  </nav>
+
+  <!-- Search Overlay -->
+  <div class="search-overlay">
+    <button class="search-overlay__close">&times;</button>
+    <div class="search-overlay__inner">
+      <input type="text" class="search-overlay__input" placeholder="BUSCAR">
+    </div>
+  </div>
+
+  <!-- ============================================
+       HERO SECTION
+       ============================================ -->
+  <section class="hero hero--video" aria-label="Campanha principal CONCRETO.">
+    <video class="hero__video" autoplay muted loop playsinline preload="metadata" poster="assets/img/hero-video-poster.jpg">
+      <source src="assets/videos/hero-concreto-sp.mp4" type="video/mp4">
+    </video>
+    <div class="hero__video-fallback" aria-hidden="true"></div>
+    <div class="hero__overlay" aria-hidden="true"></div>
+
+    <div class="hero__content container hero__content--video">
+      <span class="hero__label">São Paulo — Drop 01</span>
+      <h1 class="hero__title hero__title--street" aria-label="Feito no concreto.">
+        <span>Feito</span>
+        <span>no</span>
+        <span>concreto.</span>
+      </h1>
+      <p class="hero__subtitle">Peças urbanas para quem veste a cidade. Preto, asfalto, rua e presença.</p>
+      <div class="hero__actions">
+        <a href="catalogo.html" class="btn btn--white">Ver catálogo</a>
+        <a href="catalogo.html?cat=lancamentos" class="btn btn--secondary hero__outline-btn">Lançamentos</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       CATEGORIAS
+       ============================================ -->
+  <section class="categories container fade-in">
+    <div class="categories__header">
+      <h2 class="categories__title">Categorias</h2>
+      <a href="catalogo.html" class="categories__link">Ver tudo</a>
+    </div>
+
+    <div class="categories__grid">
+      <!-- Camisetas -->
+      <a href="catalogo.html?cat=camisetas" class="category-card" data-home-category="camisetas">
+        <!-- category-tshirts.jpg: foco em camiseta streetwear, modelo cortado, fundo neutro -->
+        <img src="assets/img/category-tshirts.jpg" alt="Camisetas streetwear" class="category-card__image">
+        <div class="category-card__overlay">
+          <div>
+            <div class="category-card__name">Camisetas</div>
+            <div class="category-card__count" data-category-count="camisetas">0 peças</div>
+          </div>
+        </div>
+      </a>
+
+      <!-- Camisas -->
+      <a href="catalogo.html?cat=camisas" class="category-card" data-home-category="camisas">
+        <!-- category-shirts.jpg: camisa oversized aberta, visual editorial -->
+        <img src="assets/img/category-shirts.jpg" alt="Camisas urbanas" class="category-card__image">
+        <div class="category-card__overlay">
+          <div>
+            <div class="category-card__name">Camisas</div>
+            <div class="category-card__count" data-category-count="camisas">0 peças</div>
+          </div>
+        </div>
+      </a>
+
+      <!-- Shorts -->
+      <a href="catalogo.html?cat=shorts" class="category-card" data-home-category="shorts">
+        <!-- category-shorts.jpg: shorts cargo ou street, visual limpo -->
+        <img src="assets/img/category-shorts.jpg" alt="Shorts streetwear" class="category-card__image">
+        <div class="category-card__overlay">
+          <div>
+            <div class="category-card__name">Shorts</div>
+            <div class="category-card__count" data-category-count="shorts">0 peças</div>
+          </div>
+        </div>
+      </a>
+
+      <!-- Conjuntos -->
+      <a href="catalogo.html?cat=conjuntos" class="category-card" data-home-category="conjuntos">
+        <!-- category-hoodies.jpg: conjunto completo street, modelo de corpo inteiro -->
+        <img src="assets/img/category-hoodies.jpg" alt="Conjuntos e peças completas" class="category-card__image">
+        <div class="category-card__overlay">
+          <div>
+            <div class="category-card__name">Conjuntos</div>
+            <div class="category-card__count" data-category-count="conjuntos">0 peças</div>
+          </div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ============================================
+       PRODUTOS EM DESTAQUE
+       ============================================ -->
+  <section class="products-section container fade-in">
+    <div class="products-section__header">
+      <h2 class="products-section__title">Em Destaque</h2>
+      <a href="catalogo.html" class="categories__link">Ver catálogo</a>
+    </div>
+
+    <div class="products-grid">
+      <!-- Produto 01 -->
+      <a href="produto.html" class="product-card">
+        <div class="product-card__image-wrap">
+          <span class="product-card__tag">Novo</span>
+          <!-- product-01-front.jpg: camiseta oversized preta com estampa minimalista -->
+          <img src="assets/img/product-01-front.jpg" alt="Camiseta Concreto Essential" class="product-card__image">
+          <!-- product-01-back.jpg: verso da mesma camiseta -->
+          <img src="assets/img/product-01-back.jpg" alt="Camiseta Concreto Essential — verso" class="product-card__image product-card__image--hover">
+          <div class="product-card__actions">
+            <button class="product-card__quick-btn">Ver Produto</button>
+            <button class="product-card__wishlist" aria-label="Favoritar">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="product-card__info">
+          <span class="product-card__category">Camisetas</span>
+          <span class="product-card__name">Camiseta Concreto Essential</span>
+          <span class="product-card__price">R$ 149,90</span>
+        </div>
+      </a>
+
+      <!-- Produto 02 -->
+      <a href="produto.html" class="product-card">
+        <div class="product-card__image-wrap">
+          <!-- product-02-front.jpg: camisa manga curta oversized, cor off-white -->
+          <img src="assets/img/product-02-front.jpg" alt="Camisa Oversized Off-White" class="product-card__image">
+          <div class="product-card__actions">
+            <button class="product-card__quick-btn">Ver Produto</button>
+            <button class="product-card__wishlist" aria-label="Favoritar">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="product-card__info">
+          <span class="product-card__category">Camisas</span>
+          <span class="product-card__name">Camisa Oversized Off-White</span>
+          <span class="product-card__price">R$ 189,90</span>
+        </div>
+      </a>
+
+      <!-- Produto 03 -->
+      <a href="produto.html" class="product-card">
+        <div class="product-card__image-wrap">
+          <span class="product-card__tag product-card__tag--sale">-20%</span>
+          <!-- product-03-front.jpg: shorts cargo preto -->
+          <img src="assets/img/product-03-front.jpg" alt="Shorts Cargo SP" class="product-card__image">
+          <div class="product-card__actions">
+            <button class="product-card__quick-btn">Ver Produto</button>
+            <button class="product-card__wishlist" aria-label="Favoritar">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="product-card__info">
+          <span class="product-card__category">Shorts</span>
+          <span class="product-card__name">Shorts Cargo SP</span>
+          <span class="product-card__price">R$ 119,90 <span class="product-card__price--old">R$ 149,90</span></span>
+        </div>
+      </a>
+
+      <!-- Produto 04 -->
+      <a href="produto.html" class="product-card">
+        <div class="product-card__image-wrap">
+          <span class="product-card__tag">Novo</span>
+          <img src="assets/img/product-04-front.jpg" alt="Conjunto Urbano Black" class="product-card__image">
+          <div class="product-card__actions">
+            <button class="product-card__quick-btn">Ver Produto</button>
+            <button class="product-card__wishlist" aria-label="Favoritar">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="product-card__info">
+          <span class="product-card__category">Conjuntos</span>
+          <span class="product-card__name">Conjunto Urbano Black</span>
+          <span class="product-card__price">R$ 279,90</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ============================================
+       BANNER CAMPANHA
+       ============================================ -->
+  <section class="campaign fade-in">
+    <!-- banner-drop-01.jpg: visual editorial de campanha, modelo em ambiente industrial -->
+    <img src="assets/img/product-05-front.jpg" alt="Drop 02 — Coleção Asfalto" class="campaign__image">
+    <div class="campaign__content">
+      <span class="campaign__label">Em breve — Drop 02</span>
+      <h2 class="campaign__title">Coleção<br>Asfalto</h2>
+      <a href="catalogo.html" class="btn btn--white">Avise-me</a>
+    </div>
+  </section>
+
+  <!-- ============================================
+       NOVIDADES — ÚLTIMOS DROPS
+       ============================================ -->
+  <section class="products-section container fade-in">
+    <div class="products-section__header">
+      <h2 class="products-section__title">Últimos Drops</h2>
+      <a href="catalogo.html?cat=lancamentos" class="categories__link">Ver mais</a>
+    </div>
+
+    <div class="products-grid">
+      <a href="produto.html" class="product-card">
+        <div class="product-card__image-wrap">
+          <img src="assets/img/product-05-front.jpg" alt="Camiseta Oversize Grafite" class="product-card__image">
+          <div class="product-card__actions">
+            <button class="product-card__quick-btn">Ver Produto</button>
+            <button class="product-card__wishlist" aria-label="Favoritar">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="product-card__info">
+          <span class="product-card__category">Camisetas</span>
+          <span class="product-card__name">Camiseta Oversize Grafite</span>
+          <span class="product-card__price">R$ 139,90</span>
+        </div>
+      </a>
+
+      <a href="produto.html" class="product-card">
+        <div class="product-card__image-wrap">
+          <img src="assets/img/product-06-front.jpg" alt="Blusa Moletom Concreto" class="product-card__image">
+          <div class="product-card__actions">
+            <button class="product-card__quick-btn">Ver Produto</button>
+            <button class="product-card__wishlist" aria-label="Favoritar">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="product-card__info">
+          <span class="product-card__category">Blusas</span>
+          <span class="product-card__name">Blusa Moletom Concreto</span>
+          <span class="product-card__price">R$ 199,90</span>
+        </div>
+      </a>
+
+      <a href="produto.html" class="product-card">
+        <div class="product-card__image-wrap">
+          <img src="assets/img/product-07-front.jpg" alt="Calça Wide Leg Preta" class="product-card__image">
+          <div class="product-card__actions">
+            <button class="product-card__quick-btn">Ver Produto</button>
+            <button class="product-card__wishlist" aria-label="Favoritar">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="product-card__info">
+          <span class="product-card__category">Calças</span>
+          <span class="product-card__name">Calça Wide Leg Preta</span>
+          <span class="product-card__price">R$ 219,90</span>
+        </div>
+      </a>
+
+      <a href="produto.html" class="product-card">
+        <div class="product-card__image-wrap">
+          <img src="assets/img/product-08-front.jpg" alt="Camiseta Estampa 011" class="product-card__image">
+          <div class="product-card__actions">
+            <button class="product-card__quick-btn">Ver Produto</button>
+            <button class="product-card__wishlist" aria-label="Favoritar">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="product-card__info">
+          <span class="product-card__category">Camisetas</span>
+          <span class="product-card__name">Camiseta Estampa 011</span>
+          <span class="product-card__price">R$ 159,90</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ============================================
+       SOBRE A MARCA — BRANDING
+       ============================================ -->
+  <section class="brand-section container fade-in">
+    <div class="brand-section__inner">
+      <!-- about-brand.jpg: foto editorial urbana SP, texturas, concreto, rua -->
+      <img src="assets/img/about-brand.jpg" alt="Identidade CONCRETO — São Paulo streetwear" class="brand-section__image">
+      <div>
+        <span class="brand-section__label">A marca</span>
+        <h2 class="brand-section__title">Nascemos no<br>concreto de SP.</h2>
+        <p class="brand-section__text">
+          CONCRETO. é a tradução do asfalto em tecido. Cada peça carrega a textura da cidade — a velocidade, o silêncio, as paredes. Não é sobre tendência. É sobre identidade.
+        </p>
+        <p class="brand-section__text">
+          Design limpo. Corte generoso. Matéria-prima que aguenta a rotina. Pra quem se veste com intenção.
+        </p>
+        <a href="sobre.html" class="btn btn--secondary">Conheça a marca</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       BANNER EDITORIAL
+       ============================================ -->
+  <section class="campaign fade-in">
+    <!-- banner-editorial-01.jpg: editorial de moda urbano, look completo, cenário de SP -->
+    <img src="assets/img/banner-editorial-01.jpg" alt="Editorial CONCRETO — Lookbook" class="campaign__image">
+    <div class="campaign__content">
+      <span class="campaign__label">Lookbook</span>
+      <h2 class="campaign__title">São Paulo<br>em cada peça.</h2>
+      <a href="catalogo.html" class="btn btn--white">Explorar</a>
+    </div>
+  </section>
+
+  <!-- ============================================
+       NEWSLETTER
+       ============================================ -->
+  <section class="newsletter fade-in">
+    <!-- newsletter-bg.jpg: textura urbana escura, concreto, asfalto -->
+    <img src="assets/img/newsletter-bg.jpg" alt="" class="newsletter__bg" aria-hidden="true">
+    <div class="newsletter__inner container">
+      <h2 class="newsletter__title">Fique por dentro</h2>
+      <p class="newsletter__text">Receba os drops primeiro. Sem spam — só o que importa.</p>
+      <form class="newsletter__form">
+        <input type="email" class="newsletter__input" placeholder="Seu melhor e-mail" required>
+        <button type="submit" class="newsletter__submit">Inscrever</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============================================
+       FOOTER
+       ============================================ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <div class="footer__brand">CONCRETO.</div>
+          <p class="footer__desc">Moda urbana com identidade. Design limpo e atitude de rua, direto de São Paulo.</p>
+          <div class="footer__social">
+            <a href="#" aria-label="Instagram">
+              <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+            </a>
+            <a href="#" aria-label="TikTok">
+              <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 00-.79-.05A6.34 6.34 0 003.15 15.2a6.34 6.34 0 0010.86 4.46V13a8.28 8.28 0 005.58 2.17V11.7a4.83 4.83 0 01-3.77-1.24V6.69h3.77z"/></svg>
+            </a>
+            <a href="#" aria-label="Twitter / X">
+              <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer__heading">Loja</h4>
+          <div class="footer__links">
+            <a href="catalogo.html">Catálogo</a>
+            <a href="catalogo.html?cat=camisetas">Camisetas</a>
+            <a href="catalogo.html?cat=camisas">Camisas</a>
+            <a href="catalogo.html?cat=shorts">Shorts</a>
+            <a href="catalogo.html?cat=conjuntos">Conjuntos</a>
+            <a href="catalogo.html?cat=lancamentos">Lançamentos</a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer__heading">A Marca</h4>
+          <div class="footer__links">
+            <a href="sobre.html">Sobre nós</a>
+            <a href="contato.html">Contato</a>
+            <a href="#">FAQ</a>
+            <a href="#">Trocas e devoluções</a>
+            <a href="#">Política de privacidade</a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer__heading">Atendimento</h4>
+          <div class="footer__links">
+            <a href="mailto:contato@concreto.com.br">contato@concreto.com.br</a>
+            <a href="#">WhatsApp</a>
+            <a href="#">Seg a Sex — 9h às 18h</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <span>&copy; 2025 CONCRETO. Todos os direitos reservados.</span>
+        <span>São Paulo, SP — Brasil</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script type="module" src="assets/js/app.js"></script>
+  <script src="concreto-animations.js"></script>
+</body>
+</html>

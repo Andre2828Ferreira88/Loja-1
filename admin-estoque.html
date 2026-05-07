@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estoque — Admin CONCRETO.</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="admin.css">
+  <link rel="stylesheet" href="concreto-premium.css">
+</head>
+<body class="admin-body">
+  <div class="admin-layout">
+    <aside class="admin-sidebar"><a href="index.html" class="admin-logo">CONCRETO.</a><nav><a href="admin-dashboard.html">Dashboard</a><a href="admin-produtos.html">Produtos</a><a href="admin-categorias.html">Categorias</a><a href="admin-pedidos.html">Pedidos</a><a href="admin-clientes.html">Clientes</a><a href="admin-estoque.html" class="active">Estoque</a><a href="admin-cupons.html">Cupons</a><a href="admin-banners.html">Banners</a><a href="admin-relatorios.html">Relatórios</a><a href="admin-configuracoes.html">Configurações</a></nav></aside>
+    <main class="admin-main">
+      <header class="admin-topbar"><button data-admin-sidebar-toggle class="admin-menu-btn">☰</button><div><span>Painel administrativo</span><strong>Estoque</strong></div><a href="index.html">Ver loja</a></header>
+      <section class="admin-content">
+        <div class="metrics-grid">
+          <div class="metric-card"><span>Itens em estoque</span><strong data-stock-total>0</strong><small>Unidades disponíveis</small></div>
+          <div class="metric-card"><span>Baixo estoque</span><strong data-stock-low>0</strong><small>Dentro do alerta mínimo</small></div>
+          <div class="metric-card"><span>Sem estoque</span><strong data-stock-out>0</strong><small>Variações zeradas</small></div>
+          <div class="metric-card"><span>Variações</span><strong data-stock-variants>0</strong><small>Produtos/tamanho/cor</small></div>
+        </div>
+        <div class="admin-card admin-panel-card">
+          <div class="admin-toolbar admin-toolbar--split">
+            <div><h2>Controle de estoque</h2><p>Edite quantidades reais por variação. Produtos com estoque baixo refletem no dashboard.</p></div>
+            <div class="admin-toolbar__filters"><input data-stock-search placeholder="Buscar produto, SKU, cor..."><select data-stock-filter><option value="">Todos</option><option value="out">Sem estoque</option><option value="low">Estoque baixo</option><option value="ok">Em estoque</option></select></div>
+          </div>
+          <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Produto</th><th>Categoria</th><th>SKU</th><th>Tamanho</th><th>Cor</th><th>Estoque</th><th>Mínimo</th><th>Status</th><th>Ações</th></tr></thead><tbody data-stock-table><tr><td colspan="9">Carregando estoque...</td></tr></tbody></table></div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="script.js"></script><script type="module" src="assets/js/app.js"></script>
+  <script src="concreto-animations.js"></script>
+</body>
+</html>

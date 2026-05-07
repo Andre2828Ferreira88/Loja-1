@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pedido confirmado — CONCRETO.</title>
+  <link rel="icon" href="assets/img/favicon.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="concreto-premium.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header__inner">
+      <a href="index.html" class="header__logo">CONCRETO.</a>
+      <nav class="header__nav">
+        <a href="index.html">Home</a>
+        <a href="catalogo.html">Catálogo</a>
+        <a href="minha-conta.html">Minha conta</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container order-success-page">
+    <section class="order-success-card">
+      <span class="demo-eyebrow">Modo demonstração</span>
+      <h1>Pedido criado com sucesso</h1>
+      <p>Pagamento demo aprovado. Nenhuma cobrança real foi feita.</p>
+      <div class="order-success-number" data-order-success-number>Pedido registrado</div>
+      <div class="order-success-actions">
+        <a class="btn btn--primary" href="minha-conta.html">Ver meus pedidos</a>
+        <a class="btn btn--outline" href="catalogo.html">Continuar comprando</a>
+        <a class="btn btn--secondary" href="admin-pedidos.html">Ver no admin</a>
+      </div>
+      <small>Para produção, conecte um gateway real como Mercado Pago e configure webhook de pagamento.</small>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__bottom"><span>&copy; 2026 CONCRETO.</span><span>São Paulo, SP — Brasil</span></div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script type="module" src="assets/js/app.js"></script>
+  <script src="concreto-animations.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const order = params.get('order');
+    const target = document.querySelector('[data-order-success-number]');
+    if (order && target) target.textContent = `Pedido ${order}`;
+  </script>
+</body>
+</html>

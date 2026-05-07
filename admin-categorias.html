@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Categorias — Admin CONCRETO.</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="admin.css">
+  <link rel="stylesheet" href="concreto-premium.css">
+</head>
+<body class="admin-body">
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <a href="index.html" class="admin-logo">CONCRETO.</a>
+      <nav>
+        <a href="admin-dashboard.html">Dashboard</a>
+        <a href="admin-produtos.html">Produtos</a>
+        <a href="admin-categorias.html" class="active">Categorias</a>
+        <a href="admin-pedidos.html">Pedidos</a>
+        <a href="admin-clientes.html">Clientes</a>
+        <a href="admin-estoque.html">Estoque</a>
+        <a href="admin-cupons.html">Cupons</a>
+        <a href="admin-banners.html">Banners</a>
+        <a href="admin-relatorios.html">Relatórios</a>
+        <a href="admin-configuracoes.html">Configurações</a>
+      </nav>
+    </aside>
+
+    <main class="admin-main">
+      <header class="admin-topbar">
+        <button data-admin-sidebar-toggle class="admin-menu-btn">☰</button>
+        <div>
+          <span>Painel administrativo</span>
+          <strong>Categorias</strong>
+        </div>
+        <a href="index.html">Ver loja</a>
+      </header>
+
+      <section class="admin-content">
+        <div class="metrics-grid">
+          <div class="metric-card"><span>Categorias</span><strong data-admin-categories-total>0</strong><small>Total cadastrado</small></div>
+          <div class="metric-card"><span>Ativas</span><strong data-admin-categories-active>0</strong><small>Visíveis na loja</small></div>
+          <div class="metric-card"><span>Produtos vinculados</span><strong data-admin-categories-products>0</strong><small>Produtos em categorias</small></div>
+          <div class="metric-card"><span>Destaques</span><strong data-admin-categories-featured>0</strong><small>Categoria em destaque</small></div>
+        </div>
+
+        <div class="admin-toolbar">
+          <div>
+            <h2 class="admin-page-subtitle">Gestão de categorias</h2>
+            <p class="admin-form-hint">Crie, edite e remova categorias reais do Supabase com segurança.</p>
+          </div>
+          <button class="btn btn--primary" data-admin-new-category type="button">Adicionar categoria</button>
+        </div>
+
+        <div class="admin-card admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Nome</th>
+                <th>Slug</th>
+                <th>Produtos</th>
+                <th>Status</th>
+                <th>Destaque</th>
+                <th>Criada em</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody data-admin-categories-table>
+              <tr><td colspan="7">Carregando categorias...</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="modal-overlay" id="category-modal">
+          <div class="modal">
+            <button data-modal-close class="modal-close" type="button">×</button>
+            <h2 data-category-modal-title>Nova categoria</h2>
+            <p class="admin-form-hint">Use nomes e slugs padronizados para manter catálogo, filtros e SEO organizados.</p>
+
+            <form data-admin-category-form>
+              <input type="hidden" name="id">
+              <div class="form-grid">
+                <label>Nome da categoria<input name="name" required placeholder="Ex: Camisas Oversized"></label>
+                <label>Slug<input name="slug" placeholder="camisas-oversized"></label>
+                <label>Status<select name="is_active"><option value="true">Ativa</option><option value="false">Inativa</option></select></label>
+                <label>Destaque na home<select name="is_featured"><option value="false">Não</option><option value="true">Sim</option></select></label>
+                <label>Ordem<input name="sort_order" type="number" min="0" value="0"></label>
+                <label>Imagem URL<input name="image_url" placeholder="Opcional"></label>
+                <label class="full">Descrição<textarea name="description" rows="4" placeholder="Descrição breve da categoria"></textarea></label>
+              </div>
+              <div class="admin-form-actions">
+                <button class="btn btn--primary" type="submit" data-category-submit>Salvar categoria</button>
+                <button class="btn btn--secondary" type="button" data-modal-close>Cancelar</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+  <script type="module" src="assets/js/app.js"></script>
+  <script src="concreto-animations.js"></script>
+</body>
+</html>
