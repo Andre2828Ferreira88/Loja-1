@@ -27,6 +27,7 @@
     initMobileMenuEnhanced();
     initFilterAccordion();
     initParallaxHero();
+    initEditorialHeroReveal();
   }
 
   /* ─── SCROLL REVEAL ──────────────────────── */
@@ -495,6 +496,36 @@
     }
   }
 
+  /* ─── EDITORIAL HERO REVEAL ───────────────── */
+  function initEditorialHeroReveal() {
+    const items = document.querySelectorAll('[data-hero-reveal]');
+    if (!items.length) return;
+
+    items.forEach((item, index) => {
+      item.style.transitionDelay = `${index * 0.12}s`;
+      requestAnimationFrame(() => item.classList.add('is-visible'));
+    });
+
+    const hero = document.querySelector('.hero-editorial');
+    const visual = document.querySelector('.hero-editorial__main-card');
+    if (!hero || !visual || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    let ticking = false;
+    const update = () => {
+      const rect = hero.getBoundingClientRect();
+      const progress = Math.min(1, Math.max(0, Math.abs(rect.top) / Math.max(1, hero.offsetHeight)));
+      visual.style.transform = `rotate(${1.5 - progress * 1.5}deg) translateY(${progress * 18}px)`;
+      ticking = false;
+    };
+
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        requestAnimationFrame(update);
+        ticking = true;
+      }
+    }, { passive: true });
+  }
+
 })();
 
 /* ==========================================================
@@ -691,4 +722,34 @@
       new MutationObserver(updateCount).observe(grid, { childList: true });
     }
   }
+  /* ─── EDITORIAL HERO REVEAL ───────────────── */
+  function initEditorialHeroReveal() {
+    const items = document.querySelectorAll('[data-hero-reveal]');
+    if (!items.length) return;
+
+    items.forEach((item, index) => {
+      item.style.transitionDelay = `${index * 0.12}s`;
+      requestAnimationFrame(() => item.classList.add('is-visible'));
+    });
+
+    const hero = document.querySelector('.hero-editorial');
+    const visual = document.querySelector('.hero-editorial__main-card');
+    if (!hero || !visual || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    let ticking = false;
+    const update = () => {
+      const rect = hero.getBoundingClientRect();
+      const progress = Math.min(1, Math.max(0, Math.abs(rect.top) / Math.max(1, hero.offsetHeight)));
+      visual.style.transform = `rotate(${1.5 - progress * 1.5}deg) translateY(${progress * 18}px)`;
+      ticking = false;
+    };
+
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        requestAnimationFrame(update);
+        ticking = true;
+      }
+    }, { passive: true });
+  }
+
 })();
